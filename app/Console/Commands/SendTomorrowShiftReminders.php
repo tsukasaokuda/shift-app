@@ -23,7 +23,7 @@ class SendTomorrowShiftReminders extends Command
             ->whereHas('shiftSlot', function ($query) use ($tomorrow) {
                 $query
                     ->where('work_date', $tomorrow)
-                    ->where('status', 'locked');
+                    ->whereIn('status', ['published', 'locked']);
             })
             ->get()
             ->sortBy(function ($shift) {
